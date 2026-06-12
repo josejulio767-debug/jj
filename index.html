@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Julio & Jorge 🐥💛</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(180deg, #ffd6e8 0%, #fff4e0 60%, #ffe0b2 100%);
+    overflow: hidden;
+    font-family: 'Georgia', serif;
+  }
+
+  a { text-decoration: none; color: inherit; display: block; width: 100vw; height: 100vh; position: relative; }
+
+  /* ------- GRAMA ------- */
+  .ground {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    background: linear-gradient(180deg, #81c784 0%, #4caf50 100%);
+    border-radius: 60% 60% 0 0 / 20px 20px 0 0;
+  }
+  .ground::before {
+    content: '';
+    position: absolute;
+    top: -18px;
+    left: 0;
+    width: 100%;
+    height: 30px;
+    background: radial-gradient(ellipse 40px 20px at 50% 100%, #66bb6a 50%, transparent 50%);
+    background-size: 60px 30px;
+    background-repeat: repeat-x;
+  }
+
+  /* ------- SOL ------- */
+  .sun {
+    position: absolute;
+    top: 40px;
+    right: 80px;
+    width: 70px;
+    height: 70px;
+    background: radial-gradient(circle, #ffe082, #ffb300);
+    border-radius: 50%;
+    box-shadow: 0 0 40px 10px rgba(255,200,0,0.4);
+    animation: sunPulse 3s ease-in-out infinite;
+  }
+  @keyframes sunPulse {
+    0%,100% { box-shadow: 0 0 40px 10px rgba(255,200,0,0.4); }
+    50%      { box-shadow: 0 0 60px 20px rgba(255,200,0,0.6); }
+  }
+
+  /* ------- NUVENS ------- */
+  .cloud {
+    position: absolute;
+    background: white;
+    border-radius: 50px;
+    opacity: 0.85;
+  }
+  .cloud::before, .cloud::after {
+    content: '';
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+  }
+  .c1 { width: 100px; height: 35px; top: 60px; left: 10%; animation: drift 18s linear infinite; }
+  .c1::before { width: 50px; height: 50px; top: -25px; left: 15px; }
+  .c1::after  { width: 35px; height: 35px; top: -18px; left: 50px; }
+
+  .c2 { width: 70px; height: 25px; top: 100px; left: 40%; animation: drift 24s linear infinite 6s; }
+  .c2::before { width: 36px; height: 36px; top: -18px; left: 10px; }
+  .c2::after  { width: 26px; height: 26px; top: -12px; left: 36px; }
+
+  @keyframes drift {
+    0%   { transform: translateX(0); }
+    50%  { transform: translateX(30px); }
+    100% { transform: translateX(0); }
+  }
+
+  /* ------- FLORES ------- */
+  .flowers {
+    position: absolute;
+    bottom: 55px;
+    width: 100%;
+    pointer-events: none;
+  }
+  .flower {
+    position: absolute;
+    font-size: 1.6rem;
+    animation: sway 2.5s ease-in-out infinite;
+  }
+  .flower:nth-child(1) { left: 5%; animation-delay: 0s; }
+  .flower:nth-child(2) { left: 12%; animation-delay: 0.3s; }
+  .flower:nth-child(3) { left: 20%; animation-delay: 0.6s; }
+  .flower:nth-child(4) { right: 5%; animation-delay: 0.2s; }
+  .flower:nth-child(5) { right: 12%; animation-delay: 0.5s; }
+  .flower:nth-child(6) { right: 20%; animation-delay: 0.8s; }
+  @keyframes sway {
+    0%,100% { transform: rotate(-5deg); }
+    50%      { transform: rotate(5deg); }
+  }
+
+  /* ------- PATINHOS ------- */
+  .duck-wrap {
+    position: absolute;
+    bottom: 68px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  #wrap-julio {
+    left: -140px;
+    animation: walkRight 5s cubic-bezier(0.4,0,0.2,1) forwards;
+  }
+  #wrap-jorge {
+    right: -140px;
+    animation: walkLeft 5s cubic-bezier(0.4,0,0.2,1) forwards;
+  }
+
+  @keyframes walkRight {
+    0%   { left: -140px; }
+    85%  { left: calc(50% - 115px); }
+    100% { left: calc(50% - 112px); }
+  }
+  @keyframes walkLeft {
+    0%   { right: -140px; }
+    85%  { right: calc(50% - 115px); }
+    100% { right: calc(50% - 112px); }
+  }
+
+  /* perna animada */
+  .duck-svg {
+    width: 100px;
+    height: 100px;
+    filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.15));
+  }
+  .leg { animation: waddle 0.4s ease-in-out infinite alternate; transform-origin: 50% 80%; }
+  .leg2 { animation: waddle 0.4s ease-in-out infinite alternate-reverse; transform-origin: 50% 80%; }
+  @keyframes waddle {
+    from { transform: rotate(-12deg); }
+    to   { transform: rotate(12deg); }
+  }
+
+  /* após encontro: patos param e se viram */
+  #wrap-julio.met .leg,
+  #wrap-julio.met .leg2,
+  #wrap-jorge.met .leg,
+  #wrap-jorge.met .leg2 { animation: none; transform: rotate(0); }
+
+  #wrap-jorge svg { transform: scaleX(-1); }
+  #wrap-jorge.met svg { transform: scaleX(1) !important; }
+
+  /* olhos apaixonados */
+  .eye-normal { display: block; }
+  .eye-love   { display: none; }
+  .met .eye-normal { display: none; }
+  .met .eye-love   { display: block; }
+
+  /* bochechas aparecem */
+  .cheek { opacity: 0; transition: opacity 0.5s; }
+  .met .cheek { opacity: 1; }
+
+  /* label nome */
+  .duck-name {
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: #c2185b;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.5s, transform 0.5s;
+    text-shadow: 0 1px 3px rgba(255,255,255,0.8);
+  }
+  .met .duck-name { opacity: 1; transform: translateY(0); }
+
+  /* ------- MENSAGEM CENTRAL ------- */
+  .heart-container {
+    position: absolute;
+    bottom: 220px;
+    left: 50%;
+    transform: translateX(-50%) scale(0);
+    opacity: 0;
+    text-align: center;
+    animation: popIn 0.9s cubic-bezier(0.175,0.885,0.32,1.4) forwards;
+    animation-delay: 5.5s;
+    z-index: 20;
+    white-space: nowrap;
+  }
+  @keyframes popIn {
+    0%   { transform: translateX(-50%) scale(0); opacity: 0; }
+    70%  { transform: translateX(-50%) scale(1.1); opacity: 1; }
+    100% { transform: translateX(-50%) scale(1); opacity: 1; }
+  }
+
+  .big-heart {
+    font-size: 4.5rem;
+    display: block;
+    animation: heartbeat 0.9s ease-in-out infinite;
+    animation-delay: 6.5s;
+  }
+  @keyframes heartbeat {
+    0%,100% { transform: scale(1); }
+    30%     { transform: scale(1.18); }
+    60%     { transform: scale(0.95); }
+  }
+
+  .message {
+    margin-top: 10px;
+    font-size: 1.35rem;
+    color: #ad1457;
+    font-weight: bold;
+    text-shadow: 0 2px 8px rgba(255,255,255,0.9);
+    letter-spacing: 0.03em;
+  }
+
+  /* ------- CORAÇÕES FLUTUANTES ------- */
+  .hearts-stage {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    animation: fadeStage 0.3s forwards;
+    animation-delay: 5.4s;
+  }
+  @keyframes fadeStage { to { opacity: 1; } }
+
+  .fh {
+    position: absolute;
+    bottom: 160px;
+    font-size: 1.6rem;
+    opacity: 0;
+    animation: riseHeart 2.8s ease-out infinite;
+  }
+  .fh:nth-child(1) { left: 42%; animation-delay: 5.6s; font-size: 2rem; }
+  .fh:nth-child(2) { left: 47%; animation-delay: 5.9s; }
+  .fh:nth-child(3) { left: 52%; animation-delay: 6.2s; font-size: 1.3rem; }
+  .fh:nth-child(4) { left: 45%; animation-delay: 6.6s; font-size: 2.4rem; }
+  .fh:nth-child(5) { left: 50%; animation-delay: 7.0s; }
+
+  @keyframes riseHeart {
+    0%   { transform: translateY(0) scale(0.5) rotate(-10deg); opacity: 0; }
+    15%  { opacity: 1; }
+    80%  { opacity: 0.6; }
+    100% { transform: translateY(-180px) scale(1) rotate(10deg); opacity: 0; }
+  }
+
+  /* ------- ESTRELINHAS ------- */
+  .sparkles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    animation: fadeStage 0.3s forwards;
+    animation-delay: 5.4s;
+  }
+  .sp {
+    position: absolute;
+    font-size: 1.2rem;
+    animation: sparkle 1.5s ease-in-out infinite;
+  }
+  .sp:nth-child(1) { top: 30%; left: 25%; animation-delay: 5.5s; }
+  .sp:nth-child(2) { top: 20%; left: 70%; animation-delay: 5.8s; }
+  .sp:nth-child(3) { top: 45%; left: 15%; animation-delay: 6.1s; }
+  .sp:nth-child(4) { top: 35%; left: 80%; animation-delay: 6.4s; }
+  @keyframes sparkle {
+    0%,100% { opacity: 0; transform: scale(0.5) rotate(0deg); }
+    50%      { opacity: 1; transform: scale(1.2) rotate(180deg); }
+  }
+
+</style>
+</head>
+<body>
+<a href="https://seusite.com/valentines">
+
+  <!-- Cenário -->
+  <div class="sun"></div>
+  <div class="cloud c1"></div>
+  <div class="cloud c2"></div>
+  <div class="ground"></div>
+
+  <div class="flowers">
+    <span class="flower">🌸</span>
+    <span class="flower">🌼</span>
+    <span class="flower">🌷</span>
+    <span class="flower">🌸</span>
+    <span class="flower">🌼</span>
+    <span class="flower">🌺</span>
+  </div>
+
+  <!-- JULIO -->
+  <div class="duck-wrap" id="wrap-julio">
+    <svg class="duck-svg" viewBox="0 0 100 110" xmlns="http://www.w3.org/2000/svg">
+      <!-- sombra -->
+      <ellipse cx="50" cy="108" rx="28" ry="5" fill="rgba(0,0,0,0.1)"/>
+      <!-- pernas -->
+      <g class="leg">
+        <rect x="38" y="88" width="8" height="14" rx="3" fill="#FF8F00"/>
+        <ellipse cx="38" cy="103" rx="10" ry="5" fill="#FF8F00"/>
+      </g>
+      <g class="leg2">
+        <rect x="54" y="88" width="8" height="14" rx="3" fill="#FF8F00"/>
+        <ellipse cx="60" cy="103" rx="10" ry="5" fill="#FF8F00"/>
+      </g>
+      <!-- corpo -->
+      <ellipse cx="50" cy="68" rx="34" ry="28" fill="#FFD600"/>
+      <!-- asa direita -->
+      <ellipse cx="74" cy="70" rx="14" ry="9" fill="#FFC107" transform="rotate(20,74,70)"/>
+      <!-- asa esquerda (detalhe) -->
+      <ellipse cx="26" cy="70" rx="10" ry="7" fill="#FFC107" transform="rotate(-15,26,70)"/>
+      <!-- pescoço -->
+      <rect x="38" y="36" width="24" height="16" rx="8" fill="#FFD600"/>
+      <!-- cabeça -->
+      <circle cx="50" cy="32" r="22" fill="#FFD600"/>
+      <!-- bico superior -->
+      <ellipse cx="72" cy="32" rx="12" ry="7" fill="#FF8F00"/>
+      <!-- bico inferior -->
+      <ellipse cx="72" cy="36" rx="11" ry="5" fill="#E65100"/>
+      <!-- linguinha -->
+      <ellipse cx="75" cy="35" rx="4" ry="2" fill="#FF5252"/>
+      <!-- olho normal -->
+      <g class="eye-normal">
+        <circle cx="58" cy="26" r="6" fill="#212121"/>
+        <circle cx="56" cy="24" r="2" fill="white"/>
+      </g>
+      <!-- olho apaixonado -->
+      <g class="eye-love">
+        <text x="51" y="32" font-size="14" text-anchor="middle">😍</text>
+      </g>
+      <!-- bochecha -->
+      <ellipse class="cheek" cx="63" cy="36" rx="7" ry="5" fill="#FF80AB" opacity="0.6"/>
+      <!-- topete -->
+      <path d="M42 12 Q46 2 50 8 Q54 0 58 10" stroke="#FFB300" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </svg>
+    <div class="duck-name">Julio 💛</div>
+  </div>
+
+  <!-- JORGE -->
+  <div class="duck-wrap" id="wrap-jorge">
+    <svg class="duck-svg" viewBox="0 0 100 110" xmlns="http://www.w3.org/2000/svg">
+      <!-- sombra -->
+      <ellipse cx="50" cy="108" rx="28" ry="5" fill="rgba(0,0,0,0.1)"/>
+      <!-- pernas -->
+      <g class="leg">
+        <rect x="38" y="88" width="8" height="14" rx="3" fill="#FF8F00"/>
+        <ellipse cx="38" cy="103" rx="10" ry="5" fill="#FF8F00"/>
+      </g>
+      <g class="leg2">
+        <rect x="54" y="88" width="8" height="14" rx="3" fill="#FF8F00"/>
+        <ellipse cx="60" cy="103" rx="10" ry="5" fill="#FF8F00"/>
+      </g>
+      <!-- corpo -->
+      <ellipse cx="50" cy="68" rx="34" ry="28" fill="#FF7043"/>
+      <!-- asa direita -->
+      <ellipse cx="74" cy="70" rx="14" ry="9" fill="#E64A19" transform="rotate(20,74,70)"/>
+      <!-- asa esquerda -->
+      <ellipse cx="26" cy="70" rx="10" ry="7" fill="#E64A19" transform="rotate(-15,26,70)"/>
+      <!-- pescoço -->
+      <rect x="38" y="36" width="24" height="16" rx="8" fill="#FF7043"/>
+      <!-- cabeça -->
+      <circle cx="50" cy="32" r="22" fill="#FF7043"/>
+      <!-- bico superior -->
+      <ellipse cx="72" cy="32" rx="12" ry="7" fill="#FF8F00"/>
+      <!-- bico inferior -->
+      <ellipse cx="72" cy="36" rx="11" ry="5" fill="#E65100"/>
+      <!-- linguinha -->
+      <ellipse cx="75" cy="35" rx="4" ry="2" fill="#FF5252"/>
+      <!-- olho normal -->
+      <g class="eye-normal">
+        <circle cx="58" cy="26" r="6" fill="#212121"/>
+        <circle cx="56" cy="24" r="2" fill="white"/>
+      </g>
+      <!-- olho apaixonado -->
+      <g class="eye-love">
+        <text x="51" y="32" font-size="14" text-anchor="middle">😍</text>
+      </g>
+      <!-- bochecha -->
+      <ellipse class="cheek" cx="63" cy="36" rx="7" ry="5" fill="#FF80AB" opacity="0.6"/>
+      <!-- topete -->
+      <path d="M42 12 Q46 2 50 8 Q54 0 58 10" stroke="#E64A19" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </svg>
+    <div class="duck-name">Jorge 🧡</div>
+  </div>
+
+  <!-- Mensagem -->
+  <div class="heart-container">
+    <span class="big-heart">❤️</span>
+    <div class="message">aceita ficar comigo patoda vida? 🐥</div>
+  </div>
+
+  <!-- Corações flutuantes -->
+  <div class="hearts-stage">
+    <span class="fh">💖</span>
+    <span class="fh">💕</span>
+    <span class="fh">❤️</span>
+    <span class="fh">💗</span>
+    <span class="fh">💝</span>
+  </div>
+
+  <!-- Estrelinhas -->
+  <div class="sparkles">
+    <span class="sp">✨</span>
+    <span class="sp">⭐</span>
+    <span class="sp">✨</span>
+    <span class="sp">⭐</span>
+  </div>
+
+</a>
+
+<script>
+  // Após as animações terminarem, adiciona classe .met para os patos se olharem
+  setTimeout(() => {
+    document.getElementById('wrap-julio').classList.add('met');
+    document.getElementById('wrap-jorge').classList.add('met');
+  }, 5200);
+</script>
+</body>
+</html>
